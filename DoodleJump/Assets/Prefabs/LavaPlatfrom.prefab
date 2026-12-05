@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 5292202824480471623}
   - component: {fileID: 6525927396639391215}
   - component: {fileID: -6592595170323180562}
-  - component: {fileID: -601877697499479131}
   - component: {fileID: -4432886954167149319}
   m_Layer: 0
   m_Name: LavaPlatfrom
@@ -182,19 +181,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Platform
   jumpForce: 10
---- !u!114 &-601877697499479131
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 69083680583321724}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49da56093f4b5054ab1159a218db75a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlatformCleanup
-  extraOffset: 2
 --- !u!251 &-4432886954167149319
 PlatformEffector2D:
   m_ObjectHideFlags: 0
