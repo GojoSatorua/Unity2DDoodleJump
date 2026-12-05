@@ -809,7 +809,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets
+    - Assets/Scripts
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -819,7 +819,7 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 50
   m_LastFolders:
-  - Assets
+  - Assets/Scripts
   m_LastFoldersGridSize: 50
   m_LastProjectPath: C:\Users\Boys\Documents\GitHub\Unity2DDoodleJump\DoodleJump
   m_LockTracker:
@@ -828,12 +828,12 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs:
-    - m_Data: 50760
+    - m_Data: 51054
     m_LastClickedID:
-      m_Data: 50760
+      m_Data: 51054
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 50750
+    - m_Data: 51122
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -866,7 +866,7 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 50750
+    - m_Data: 51122
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -1033,6 +1033,9 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
+      - m_Data: -59604
+      - m_Data: -22528
+      - m_Data: -22512
       - m_Data: -1358
       m_RenameOverlay:
         m_UserAcceptedRename: 0
@@ -1570,9 +1573,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: -2.551711, y: 0.25324452, z: 0.02181412}
+    m_Target: {x: 218.68326, y: 1247.1755, z: -6.527095}
     speed: 2
-    m_Value: {x: -2.551711, y: 0.25324452, z: 0.02181412}
+    m_Value: {x: 218.68326, y: 1247.1755, z: -6.527095}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1622,9 +1625,9 @@ MonoBehaviour:
     speed: 2
     m_Value: {x: 0, y: 0, z: 0, w: 1}
   m_Size:
-    m_Target: 7.8186226
+    m_Target: 834.3294
     speed: 2
-    m_Value: 7.8186226
+    m_Value: 834.3294
   m_Ortho:
     m_Target: 1
     speed: 2
@@ -1740,18 +1743,18 @@ MonoBehaviour:
       y: 21
       width: 1101
       height: 611
-    m_Scale: {x: 0.36891478, y: 0.36891478}
-    m_Translation: {x: 550.5, y: 303.8276}
+    m_Scale: {x: 0.31822917, y: 0.31822917}
+    m_Translation: {x: 550.5, y: 305.5}
     m_MarginLeft: 0
     m_MarginRight: 0
     m_MarginTop: 0
     m_MarginBottom: 0
     m_LastShownAreaInsideMargins:
       serializedVersion: 2
-      x: -1492.2145
-      y: -823.5712
-      width: 2984.429
-      height: 1656.209
+      x: -1729.8854
+      y: -960
+      width: 3459.7708
+      height: 1920
     m_MinimalGUI: 1
   m_defaultScale: 0.31822917
   m_LastWindowPixelSize: {x: 1101, y: 632}
