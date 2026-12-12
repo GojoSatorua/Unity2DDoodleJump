@@ -4,7 +4,7 @@ public class PlatformSpawner : MonoBehaviour
 {
     [Header("References:")]
     [SerializeField] private Transform player;
-    [SerializeField] private GameObject platformPrefab;
+    [SerializeField] private GameObject[] platformPrefabs;
 
     [Header("Spawn Area:")]
     [SerializeField] private float minX = -2.2f;
@@ -27,7 +27,7 @@ public class PlatformSpawner : MonoBehaviour
 
     private void Update()
     {
-        if (platformPrefab == null) return;
+        if (platformPrefabs.Length == 0) return;
 
         float topEdge = mainCam != null
             ? mainCam.transform.position.y + mainCam.orthographicSize
@@ -54,8 +54,20 @@ public class PlatformSpawner : MonoBehaviour
         {
             highestY += Random.Range(safeMinGap, safeMaxGap);
             float randomX = Random.Range(minX, maxX);
-            Instantiate(platformPrefab, new Vector3(randomX, highestY, 0f), Quaternion.identity);
+            
+                Instantiate(platformPrefabs[GetPlatformIndex()], new Vector3(randomX, highestY, 0f), Quaternion.identity);
+            
             safetyCounter++;
         }
     }
+    private int GetPlatformIndex()
+    {
+        var chance = Random.Range(0f, 1f);
+        if (chance < 0.2f)
+        {
+            return 1; 
+        }
+        return 0;
+    }
 }
+    

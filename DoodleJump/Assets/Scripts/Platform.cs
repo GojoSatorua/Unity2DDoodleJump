@@ -5,6 +5,7 @@ public class Platform : MonoBehaviour
     [Header("Variables:")]
     [Range(5f, 20f)]
     [SerializeField] private float jumpForce = 10f;
+    [SerializeField] private float extraOffset = 2f;
 
     private Camera mainCam;
 
@@ -13,7 +14,7 @@ public class Platform : MonoBehaviour
         mainCam = Camera.main;
     }
 
-    private void OnCollisionEnter2D(Collision2D col)
+    protected virtual void OnCollisionEnter2D(Collision2D col)
     {
         if (col.relativeVelocity.y < 0.0f && col.gameObject.CompareTag("Player"))
         {
@@ -24,9 +25,13 @@ public class Platform : MonoBehaviour
         }
     }
 
-    private void OnBecameInvisible()
+    protected virtual void Update()
     {
-        if (mainCam != null && transform.position.y < mainCam.transform.position.y)
+        if (mainCam == null) return;
+
+        float bottomEdge = mainCam.transform.position.y - mainCam.orthographicSize - extraOffset;
+
+        if (transform.position.y < bottomEdge)
         {
             Destroy(gameObject);
         }
