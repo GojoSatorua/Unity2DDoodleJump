@@ -5,22 +5,28 @@ public class PlatformSpawner : MonoBehaviour
     [Header("References:")]
     [SerializeField] private Transform player;
     [SerializeField] private GameObject[] platformPrefabs;
+    [SerializeField] private SpawnBonuses spawnBonuses;
 
     [Header("Spawn Area:")]
-    [SerializeField] private float minX = -2.2f;
-    [SerializeField] private float maxX = 2.2f;
     [SerializeField] private float minYGap = 1.0f;
     [SerializeField] private float maxYGap = 1.5f;
     [SerializeField] private float spawnAheadDistance = 12f;
-
+    [Header("Variables:")]
+    [SerializeField] 
+     private float basicPlatformSpawnChance = 0.9f;
     private float highestY;
     private Camera mainCam;
+
+    private float minX = -2.2f;
+    private float maxX = 2.2f;
 
     private void Start()
     {
         mainCam = Camera.main;
         float baseY = player != null ? player.position.y : transform.position.y;
         highestY = baseY - 2f;
+        
+        CalculateSpawnBoundsX();
 
         SpawnUntil(baseY + spawnAheadDistance);
     }
@@ -54,20 +60,33 @@ public class PlatformSpawner : MonoBehaviour
         {
             highestY += Random.Range(safeMinGap, safeMaxGap);
             float randomX = Random.Range(minX, maxX);
-            
-                Instantiate(platformPrefabs[GetPlatformIndex()], new Vector3(randomX, highestY, 0f), Quaternion.identity);
-            
+
+            Vector3 spawnPos = new Vector3(randomX, highestY, 0f);
+            GameObject spawnedPlatform = Instantiate(platformPrefabs[GetPlatformIndex()], spawnPos, Quaternion.identity);
+
+            if (spawnBonuses != null)
+            {
+                spawnBonuses.TrySpawnBonus(spawnedPlatform.transform);
+            }
+
             safetyCounter++;
         }
     }
-    private int GetPlatformIndex()
+
+
+
+private int GetPlatformIndex()
+{
+    if (platformPrefabs.Length == 1) return 0;
+    if (Random.value < basicPlatformSpawnChance) return 0;
+
+    return Random.Range(1, platformPrefabs.Length);
+}
+
+private void CalculateSpawnBoundsX()
     {
-        var chance = Random.Range(0f, 1f);
-        if (chance < 0.2f)
-        {
-            return 1; 
-        }
-        return 0;
+    float halfWidth = mainCam != null ? mainCam.orthographicSize * mainCam.aspect : 2.2f;
+    minX = -halfWidth;
+    maxX = halfWidth;
     }
 }
-    
